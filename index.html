@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Spin Hadiah</title>
-    
+
     <!-- Memanggil File Manifest Resmi -->
     <link rel="manifest" href="manifest.json">
 
     <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #ffffff; }
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background-color: #0B1220; }
         iframe { border: none; width: 100%; height: 100%; }
     </style>
 </head>
 <body>
 
-    <!-- URL Aplikasi GAS Anda -->
-    <iframe src="https://script.google.com/macros/s/AKfycby2IuUjTz7BZBSmvbDvJg7pN9_dggcha2MecY630wVNDL_GMrGeVJx9EbTqq5NTFX-D/exec"></iframe>
+    <!-- src diisi lewat script agar ?tkn= ikut diteruskan -->
+    <iframe id="spinFrame"></iframe>
 
     <script>
+        // Teruskan query string (contoh: ?tkn=xxxx) dari wrapper ke GAS Spin Hadiah
+        const baseUrl = "https://script.google.com/macros/s/AKfycby2IuUjTz7BZBSmvbDvJg7pN9_dggcha2MecY630wVNDL_GMrGeVJx9EbTqq5NTFX-D/exec";
+        document.getElementById("spinFrame").src = baseUrl + window.location.search;
+
         // Mendaftarkan File Service Worker Resmi
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js')
